@@ -2150,3 +2150,30 @@ body.landing-v2::before{background:radial-gradient(ellipse at top left,#c69c6015
 
 /* Essential final polish */
 .bakery-footer{background:#53291b;color:#fff8ed;text-align:center;padding:32px 20px 24px}.bakery-footer-inner{max-width:1080px;margin:auto;display:grid;justify-items:center;gap:10px}.bakery-footer img{border-radius:50%;background:#fff;object-fit:contain;padding:4px}.bakery-footer strong{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.85rem}.bakery-footer p{margin:0;color:#f4d5a0;font-size:.9rem}.bakery-footer-social{display:flex;gap:10px}.bakery-footer-social .social-link{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#ffffff15;color:#fff8ed}.bakery-footer-social .social-icon{width:20px;height:20px}.bakery-footer-social svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.7}.bakery-footer-social .is-disabled{display:none}.bakery-footer-bottom{width:100%;border-top:1px solid #ffffff30;margin-top:8px;padding-top:15px;color:#f4d5a0;font-size:.78rem}.bakery-form-note,[data-form-status]{font-size:.82rem;line-height:1.5;color:#72574a;margin:0}[data-form-status]:empty{display:none}.landing-form-grid button:disabled{opacity:.5;cursor:not-allowed}html{scroll-behavior:smooth}@media(max-width:720px){.landing-v2 .whatsapp-float{bottom:max(16px,env(safe-area-inset-bottom));right:16px}.bakery-footer{padding-bottom:75px}.landing-contact-form,.landing-contact-primary{min-width:0}.landing-form-grid input,.landing-form-grid textarea{font-size:16px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Refined contact panel — same links and WhatsApp submission. */
+#contacto .landing-contact-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:stretch;gap:22px}
+#contacto .landing-contact-primary,#contacto .landing-contact-form{padding:clamp(22px,3vw,34px);border-radius:20px;min-width:0;display:flex;flex-direction:column}
+#contacto .bakery-contact-kicker{font-size:.67rem;font-weight:800;letter-spacing:.16em;color:#f4d5a0;margin-bottom:10px}
+#contacto .bakery-form-kicker{color:#8b2020}
+#contacto .landing-contact-primary h2{font-size:clamp(2.25rem,3.6vw,3.1rem);margin:0;line-height:1.04}
+#contacto .landing-contact-cards{grid-template-columns:1fr;gap:10px;margin-top:22px}
+#contacto .landing-contact-card{padding:14px 16px;border-radius:12px;background:#ffffff0d}
+#contacto .landing-contact-card-heading{display:flex;align-items:center;gap:8px;color:#f4d5a0}
+#contacto .landing-contact-card-heading svg{width:17px;height:17px;flex:none}
+#contacto .landing-contact-card-value{margin-top:6px;font-size:1rem;line-height:1.5;font-weight:700;letter-spacing:0}
+#contacto .landing-contact-card-value a:hover{text-decoration:underline;text-underline-offset:3px}
+#contacto .bakery-contact-hint{display:block;font-size:.72rem;font-weight:500;color:#f4d5a0;margin-top:5px}
+#contacto .landing-contact-social-row{margin-top:20px;gap:16px;flex:1;align-content:end}
+#contacto .landing-delivery-link{border-radius:12px;min-height:64px;position:relative;padding-right:35px}
+#contacto .landing-delivery-link:not(.is-disabled)::after{content:"↗";position:absolute;right:16px;font-size:1.2rem;color:#8b2020}
+#contacto .landing-contact-form-title{font-size:clamp(2rem,3vw,2.7rem);line-height:1.1}
+#contacto .landing-form-grid{gap:13px;margin-top:20px;flex:1;align-content:start}
+#contacto .bakery-field{display:grid;gap:6px;min-width:0;color:#53291b;font-size:.82rem;font-weight:700}
+#contacto .landing-form-grid input,#contacto .landing-form-grid textarea{border-radius:10px;padding:12px 14px;font-weight:400;box-sizing:border-box;background:#fff}
+#contacto .landing-form-grid textarea{min-height:120px}
+#contacto .landing-form-grid button{display:flex;justify-content:center;align-items:center;gap:10px;background:#176b42;border-radius:10px;min-height:48px;padding:12px 15px}
+#contacto .landing-form-grid button:hover:not(:disabled){background:#105534}
+#contacto .bakery-form-note{color:#72574a;font-size:.76rem;text-align:center}
+@media(max-width:900px){#contacto .landing-contact-grid{grid-template-columns:1fr}}
+@media(max-width:480px){#contacto .landing-contact-primary,#contacto .landing-contact-form{padding:20px}#contacto .landing-delivery-link .doordash-logo-wrap{width:84px;flex-basis:84px}#contacto .landing-contact-card-value{font-size:.94rem}}
