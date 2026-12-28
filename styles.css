@@ -2133,3 +2133,17 @@ body.landing-v2::before{background:radial-gradient(ellipse at top left,#c69c6015
 .landing-delivery-text{color:#53291b;font-size:.95rem}
 .landing-contact-form{height:auto}
 @media(max-width:720px){.landing-hero-grid{grid-template-columns:minmax(0,1fr)}.landing-media-card-tall{max-width:420px;width:100%;margin-inline:auto}.landing-media-card-tall img{height:auto;aspect-ratio:auto;max-height:none}.landing-media-card-short img{height:auto;aspect-ratio:3/2}.landing-stack{grid-template-rows:auto auto}.landing-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.landing-gallery-card:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 5px);justify-self:center}.landing-contact-cards{grid-template-columns:1fr}.landing-delivery-link{gap:10px;padding:12px}.landing-delivery-link .doordash-logo-wrap{width:92px;flex-basis:92px}}
+
+/* Featured bakery shelves: portrait frames match the original portrait photos. */
+#menu .landing-feature-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.6vw,30px);max-width:1080px;margin-inline:auto;align-items:stretch}
+#menu .landing-feature-card{position:relative;display:flex;flex-direction:column;min-width:0;padding:8px;border-radius:18px;background:#fffdf8;box-shadow:0 10px 25px #53291b0d;border:1px solid #e5d4bc}
+#menu .landing-feature-media{position:relative;aspect-ratio:2/3;min-height:0;border-radius:11px;overflow:hidden;background:#f4e7d7;display:block}
+#menu .landing-feature-media img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:#f4e7d7;transform:none}
+#menu .landing-feature-copy{padding:18px 10px 15px;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#menu .landing-feature-copy::before{content:"";width:28px;height:2px;background:#c69c60;margin-bottom:12px}
+#menu .landing-feature-copy h3{font-size:1.6rem}
+#menu .landing-feature-copy p{font-size:clamp(.87rem,1.5vw,1rem);line-height:1.5;margin:0;color:#72574a}
+#menu .landing-feature-copy h3:not(:empty)+p{margin-top:7px}
+#menu .landing-feature-card:hover{box-shadow:0 16px 30px #53291b16}
+@media(max-width:720px){#menu .landing-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:550px}#menu .landing-feature-card{padding:5px;border-radius:13px}#menu .landing-feature-media{border-radius:8px}#menu .landing-feature-card:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 6px);box-sizing:border-box}#menu .landing-feature-copy{padding:14px 6px 12px}#menu .landing-feature-copy::before{margin-bottom:8px}}
+@media(max-width:340px){#menu .landing-feature-grid{grid-template-columns:minmax(0,1fr);max-width:240px}#menu .landing-feature-card:last-child:nth-child(odd){width:100%}}
