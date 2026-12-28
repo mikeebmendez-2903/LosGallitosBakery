@@ -309,7 +309,7 @@ function renderFeaturedCards(cards) {
       (card) => `
         <article class="landing-feature-card">
           <div class="landing-feature-media">
-            <img src="${card.image}" alt="${card.title}">
+            <img src="${card.image}" alt="${card.title || "Vitrina de panes artesanales"}" loading="lazy" decoding="async">
           </div>
           <div class="landing-feature-copy">
             <h3>${card.title}</h3>
@@ -330,7 +330,7 @@ function renderGallery(photos) {
     .map(
       (photo) => `
         <div class="landing-gallery-card">
-          <img src="${photo.src}" alt="${photo.alt || "Foto de galeria"}">
+          <img src="${photo.src}" alt="${photo.alt || "Foto de galeria"}" loading="lazy" decoding="async">
         </div>
       `
     )
@@ -357,7 +357,8 @@ function renderContactLinks(config) {
     : "#";
   const mapUrl = config.mapUrl || fallbackMapUrl;
   const phoneUrl = normalizedPhone ? `tel:${normalizedPhone}` : "#";
-  const whatsappDigits = normalizedWhatsapp.replace(/[^\d]/g, "");
+  const rawDigits = normalizedWhatsapp.replace(/[^\d]/g, "");
+  const whatsappDigits = rawDigits.length === 10 ? "1" + rawDigits : rawDigits;
   const whatsappText = encodeURIComponent(`Hola, quiero informacion sobre ${config.brandName || defaultContent.brandName}.`);
   const whatsappUrl = whatsappDigits ? `https://wa.me/${whatsappDigits}?text=${whatsappText}` : "#";
 
@@ -565,13 +566,39 @@ function applyContent(config) {
   renderSocialLinks(config);
   renderDelivery(config);
   renderContactLinks(config);
+  initContactForm(config);
 }
 
+function initContactForm(config) {
+  const form = document.querySelector("[data-contact-form]");
+  if (!form) return;
+  const button = form.querySelector("button");
+  const status = form.querySelector("[data-form-status]");
+  const raw = String(config.whatsappPhone || config.phoneText || "").replace(/\D/g,"");
+  const digits = raw.length === 10 ? "1"+raw : raw;
+  if (!/^[1-9]\d{7,14}$/.test(digits) || config.phoneText === defaultContent.phoneText && !config.whatsappPhone) {
+    status.textContent = "Contacta a la panadería por teléfono.";
+    return;
+  }
+  button.disabled = false;
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const name = String(data.get("name") || "").trim();
+    const contact = String(data.get("contact") || "").trim();
+    const message = String(data.get("message") || "").trim();
+    if (!name || !contact || !message) {status.textContent="Completa todos los campos.";return;}
+    const body = "Hola, Los Gallitos Bakery.\nNombre: "+name+"\nContacto: "+contact+"\nMensaje: "+message;
+    status.textContent = "Revisa y envía tu mensaje en WhatsApp.";
+    window.location.href = "https://wa.me/"+digits+"?text="+encodeURIComponent(body);
+  });
+}
 function initMenuToggle() {
   if (!menuToggle || !siteNav) {
     return;
   }
 
+  siteNav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {siteNav.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");}));
   menuToggle.addEventListener("click", () => {
     const nextState = !siteNav.classList.contains("open");
     siteNav.classList.toggle("open", nextState);
