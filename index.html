@@ -3,11 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Inicio | Los Gallitos Bakery</title>
+  <title>Los Gallitos Bakery | Pan dulce mexicano en Glen Burnie, MD</title>
   <meta
     name="description"
-    content="Panaderia boutique con pan dulce premium, desayunos artesanales y pedidos especiales."
+    content="Los Gallitos Bakery en Glen Burnie, Maryland. Pan dulce mexicano, café y champurrado. Consulta nuestro menú, horarios y opciones de pedido."
   >
+  <link rel="canonical" href="https://losgallitosbakery.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Los Gallitos Bakery | Glen Burnie, MD">
+  <meta property="og:description" content="Pan dulce mexicano, café y champurrado.">
+  <meta property="og:url" content="https://losgallitosbakery.com/">
+  <meta property="og:image" content="https://losgallitosbakery.com/assets/heroimagesecondary.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -15,7 +21,7 @@
     rel="stylesheet"
   >
   <link id="site-favicon" rel="icon" href="./assets/favicon.jpg" type="image/jpeg">
-  <link rel="stylesheet" href="styles.css?v=20261227-5">
+  <link rel="stylesheet" href="styles.css?v=20261227-6">
 </head>
 <body class="landing-v2">
   <div class="landing-shell">
@@ -65,7 +71,7 @@
                 <img
                   data-hero-image-primary
                   src="./assets/heroimageprimary.png"
-                  alt="Pan dulce mexicano"
+                  alt="Catálogo de variedades de pan dulce mexicano" fetchpriority="high" decoding="async"
                 >
               </div>
               <div class="landing-stack">
@@ -73,7 +79,7 @@
                   <img
                     data-hero-image-secondary
                     src="./assets/heroimagesecondary.png"
-                    alt="Interior de bakery"
+                    alt="Fachada de Los Gallitos Bakery en Glen Burnie" decoding="async"
                   >
                 </div>
                 <div class="landing-hours-card">
@@ -146,7 +152,7 @@
               </div>
               <a class="landing-delivery-link is-disabled" data-doordash-link href="#" target="_blank" rel="noreferrer noopener" aria-disabled="true">
                 <span class="doordash-logo-wrap">
-                  <img class="doordash-logo hidden" data-doordash-logo alt="Logo de DoorDash">
+                  <img class="doordash-logo hidden" data-doordash-logo alt="Logo de DoorDash" loading="lazy" decoding="async">
                   <span class="doordash-logo-fallback">DD</span>
                 </span>
                 <span class="landing-delivery-copy">
@@ -159,16 +165,27 @@
 
           <div class="landing-contact-form">
             <div class="landing-contact-form-title" data-edit="formTitle">Envianos un mensaje</div>
-            <div class="landing-form-grid">
-              <input type="text" data-placeholder="formNamePlaceholder" placeholder="Nombre">
-              <input type="text" data-placeholder="formContactPlaceholder" placeholder="Telefono o email">
-              <textarea data-placeholder="formMessagePlaceholder" placeholder="Que te gustaria ordenar?"></textarea>
-              <button type="button" data-edit="formButtonText">Enviar mensaje</button>
-            </div>
+            <form class="landing-form-grid" data-contact-form>
+              <input name="name" required maxlength="100" autocomplete="name" aria-label="Nombre" type="text" data-placeholder="formNamePlaceholder" placeholder="Nombre">
+              <input name="contact" required maxlength="150" aria-label="Teléfono o correo electrónico" type="text" data-placeholder="formContactPlaceholder" placeholder="Telefono o email">
+              <textarea name="message" required maxlength="1000" aria-label="Mensaje" data-placeholder="formMessagePlaceholder" placeholder="Que te gustaria ordenar?"></textarea>
+              <button type="submit" disabled>Continuar por WhatsApp</button>
+              <small class="bakery-form-note">Se abrirá WhatsApp para que revises y envíes tu mensaje.</small>
+              <p role="status" data-form-status></p>
+            </form>
           </div>
         </div>
       </section>
     </main>
+    <footer class="bakery-footer">
+      <div class="bakery-footer-inner">
+        <img src="./assets/logo.png" alt="Logo de Los Gallitos Bakery" width="64" height="64" loading="lazy" decoding="async">
+        <strong data-edit="brandName">Los Gallitos Bakery</strong>
+        <p>Tradición y sabor en cada bocado.</p>
+        <div class="social-links bakery-footer-social" data-social-links></div>
+        <div class="bakery-footer-bottom">© <span id="year">2026</span> Los Gallitos Bakery. Todos los derechos reservados.</div>
+      </div>
+    </footer>
   </div>
 
   <a
@@ -188,6 +205,6 @@
     <span class="whatsapp-float-label">WhatsApp</span>
   </a>
 
-  <script src="script.js?v=20260324-1"></script>
+  <script src="script.js?v=20261227-6"></script>
 </body>
 </html>
