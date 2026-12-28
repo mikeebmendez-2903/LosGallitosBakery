@@ -2189,3 +2189,17 @@ body.landing-v2::before{background:radial-gradient(ellipse at top left,#c69c6015
 #contacto .landing-delivery-link:not(.is-disabled):hover{background:#fff;box-shadow:0 4px 12px #32130d20;transform:none}
 #contacto .landing-delivery-link:focus-visible{outline:2px solid #f4d5a0;outline-offset:4px}
 @media(max-width:420px){#contacto .landing-delivery-link{grid-template-columns:78px minmax(0,1fr) 24px;gap:8px;padding:9px}#contacto .landing-delivery-copy{padding-left:8px}#contacto .landing-delivery-text{font-size:.8rem}#contacto .landing-delivery-link:not(.is-disabled)::after{width:24px;height:24px}}
+
+/* Editorial about section with a restrained gold accent and original values. */
+#nosotros{background:linear-gradient(115deg,#792020,#65201c);border-block:2px solid #c69c60}
+#nosotros .landing-story-inner{padding:clamp(36px,5vw,64px) 0;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(26px,5vw,70px);align-items:center}
+#nosotros .landing-eyebrow{display:flex;align-items:center;gap:12px;color:#f4d5a0}
+#nosotros .landing-eyebrow::before{content:"";height:1px;width:30px;background:#c69c60}
+#nosotros h2{font-size:clamp(2.5rem,4.4vw,3.8rem);line-height:1.02;max-width:18ch;margin-top:14px;text-wrap:balance}
+#nosotros .bakery-story-description{color:#f4dfcc;font-size:.98rem;line-height:1.7;max-width:46ch;margin:16px 0 0}
+#nosotros .landing-story-grid{gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#nosotros .landing-story-card{display:flex;align-items:center;gap:12px;min-width:0;min-height:88px;padding:16px;background:#ffffff08;border:1px solid #e4b98545;border-radius:12px;font-size:.91rem;font-weight:700;line-height:1.4}
+#nosotros .bakery-story-icon{display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px;background:#f4d5a012;border:1px solid #c69c6060;border-radius:50%;color:#f4d5a0}
+#nosotros .bakery-story-icon svg{width:23px;height:23px}
+@media(max-width:900px){#nosotros .landing-story-inner{grid-template-columns:1fr;gap:25px}}
+@media(max-width:480px){#nosotros .landing-story-grid{gap:8px}#nosotros .landing-story-card{flex-direction:column;justify-content:center;text-align:center;gap:8px;padding:12px 8px;font-size:.82rem;min-height:105px}#nosotros .bakery-story-icon{width:35px;height:35px;flex-basis:35px}#nosotros .bakery-story-icon svg{width:20px;height:20px}}
