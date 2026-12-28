@@ -2039,3 +2039,66 @@ body.landing-v2 .menu-toggle {
 .landing-gallery-card img{width:100%;height:100%;min-height:0;object-fit:contain;object-position:center}
 @media(min-width:721px) and (max-width:1024px){.landing-feature-grid,.landing-gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
 @media(max-width:720px){.landing-media-card-tall img{aspect-ratio:4/3;max-height:420px}.landing-media-card-short img{aspect-ratio:16/10;max-height:300px}.landing-feature-media,.landing-gallery-card{aspect-ratio:4/3}}
+
+/* Artisan bakery refresh — existing photos, logo and content retained */
+body.landing-v2{--bakery-cream:#fff8ed;--bakery-red:#8b2020;--bakery-gold:#c69c60;--bakery-brown:#53291b;background:var(--bakery-cream);color:var(--bakery-brown)}
+body.landing-v2::before{background:radial-gradient(ellipse at top left,#c69c6015,transparent 40%);opacity:1}
+.landing-header{background:#fff8edf5;border-bottom:1px solid #e9dbc7}
+.landing-header-inner{padding:13px 0}
+.landing-brand-mark{width:58px;height:58px;border:1px solid #e4d2b7;background:#fff;border-radius:50%;box-shadow:none}
+.landing-brand-title{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;color:var(--bakery-red);font-size:1.9rem;letter-spacing:-.025em}
+.landing-nav a{color:#53291b;font-weight:700;position:relative;padding:8px 0}
+.landing-nav a:hover{color:var(--bakery-red)}
+.landing-nav a::after{content:"";position:absolute;height:1px;background:var(--bakery-red);left:0;right:0;bottom:3px;transform:scaleX(0);transition:transform .2s}
+.landing-nav a:hover::after{transform:scaleX(1)}
+.landing-hero{background:linear-gradient(115deg,#fff8ed,#f6e7d3);border-bottom:1px solid #e7d8c4}
+.landing-hero-glow{background:radial-gradient(ellipse at 90% 20%,#c69c6029,transparent 60%)}
+.landing-hero-inner{gap:clamp(26px,4vw,56px);padding:clamp(42px,6vw,80px) 0}
+.landing-hero-copy h1,.landing-section h2,.landing-story h2,.landing-contact h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;letter-spacing:-.025em;color:var(--bakery-brown)}
+.landing-hero-copy h1{font-size:clamp(3rem,5.7vw,5.25rem);line-height:.99;text-wrap:balance}
+.landing-hero-copy>p{color:#72574a;font-size:1.03rem;line-height:1.7;max-width:48ch;margin-top:20px}
+.bakery-kicker{display:flex;align-items:center;gap:10px;color:var(--bakery-red);font-size:.72rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;margin-bottom:18px}
+.bakery-kicker::before{content:"";width:34px;height:1px;background:var(--bakery-gold)}
+.bakery-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}
+.bakery-actions .landing-button{border-radius:8px;min-height:49px;padding:0 22px}
+.bakery-actions .landing-button-primary{background:var(--bakery-red);box-shadow:0 9px 20px #8b202024}
+.bakery-actions .landing-button-secondary{background:transparent;border-color:#c69c60;color:var(--bakery-brown)}
+.landing-highlights{display:flex;flex-wrap:wrap;gap:9px 16px;margin-top:25px}
+.landing-highlight{border:0;background:transparent;padding:0;box-shadow:none;font-size:.79rem;color:#72574a;display:flex;align-items:center;gap:6px}
+.landing-highlight::before{content:"✓";font-weight:800;color:var(--bakery-red)}
+.landing-orb{display:none}.landing-hero-grid,.landing-stack{gap:12px;min-width:0}
+.landing-media-card{border:1px solid #e6d2b9;border-radius:18px;background:#f5e8d6;box-shadow:0 12px 25px #53291b0c}
+.landing-media-card-tall{border-radius:100px 100px 18px 18px}
+.landing-media-card-tall img{aspect-ratio:4/5;max-height:460px}
+.landing-media-card-short img{aspect-ratio:4/3;max-height:240px}
+.landing-hours-card{background:var(--bakery-red);border-radius:18px;padding:clamp(14px,2vw,22px);box-shadow:none}
+.landing-hours-label,.landing-eyebrow{color:var(--bakery-red);font-size:.73rem;letter-spacing:.16em}
+.landing-hours-label{color:#f4d5a0}.landing-hours-title{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(1.45rem,2.4vw,2rem);line-height:1.1;margin-top:8px}
+.landing-hours-meta{color:#fff8ed;font-size:.92rem}.landing-hours-note{padding:0;background:transparent;font-size:.82rem;margin-top:10px;color:#f4d5a0}
+.landing-section{padding:65px 0}.landing-section-head,.landing-gallery-head{margin-bottom:26px}
+.landing-section h2,.landing-gallery-head h2{font-size:clamp(2.5rem,4.5vw,3.65rem)}
+.landing-feature-grid,.landing-gallery-grid{gap:clamp(12px,2vw,22px)}
+.landing-feature-card,.landing-gallery-card{border-radius:16px;border:1px solid #e7d8c4;background:#fffdf8;box-shadow:0 8px 20px #53291b09}
+.landing-feature-media,.landing-gallery-card{background:#f4e7d7}
+.landing-feature-copy{padding:17px 20px;text-align:center}
+.landing-feature-copy h3{font-family:"Cormorant Garamond",Georgia,serif;color:var(--bakery-brown);font-size:1.8rem;font-weight:700}
+.landing-feature-copy h3:empty{display:none}.landing-feature-copy p{margin:5px 0;color:#72574a;font-size:.94rem}
+.landing-menu-box{margin-top:27px;border-radius:16px;border:1px solid #e7d8c4;box-shadow:none;background:#fffdf8;padding:26px}
+.landing-menu-title{font-family:"Cormorant Garamond",Georgia,serif;color:var(--bakery-brown);font-size:2rem;font-weight:700;margin-bottom:16px}
+.landing-menu-chip{border-radius:8px;border:1px solid #e9dbc7;background:#fff8ed;color:#53291b;text-align:center;padding:13px}
+.landing-story{background:var(--bakery-red);border-top:3px solid var(--bakery-gold);border-bottom:3px solid var(--bakery-gold)}
+.landing-story-inner{align-items:center;padding:55px 0}.landing-story h2{color:#fff8ed;font-size:clamp(2.5rem,4.5vw,3.65rem)}
+.landing-eyebrow-gold{color:#f4d5a0}
+.landing-story-card{border-radius:10px;background:#ffffff0c;border-color:#e4b98550;color:#fff8ed;padding:19px;backdrop-filter:none}
+.landing-contact-primary{background:linear-gradient(135deg,#8b2020,#652020);border-radius:18px;box-shadow:none}
+.landing-contact-primary h2{color:#fff8ed;font-size:clamp(2.5rem,4vw,3.3rem)}
+.landing-contact-card,.landing-delivery-link{border-radius:10px}.landing-contact-card-value{font-size:1.12rem;overflow-wrap:anywhere}
+.landing-contact-form{background:#fffdf8;border-radius:18px;border-color:#e7d8c4;box-shadow:none}
+.landing-contact-form-title{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:2rem;color:var(--bakery-brown)}
+.landing-form-grid input,.landing-form-grid textarea{border-radius:8px;border-color:#dfcbb2;background:#fffdf8}
+.landing-form-grid button{background:var(--bakery-red);border-radius:8px}.landing-form-grid button:hover{background:#652020}
+.landing-v2 section[id]{scroll-margin-top:100px}
+.landing-v2 a:focus-visible,.landing-v2 button:focus-visible{outline:2px solid #8b2020;outline-offset:4px}
+@media(max-width:1024px){.landing-hero-inner{grid-template-columns:1fr;gap:30px}.landing-hero-copy h1{max-width:18ch}.landing-hero-visual{max-width:720px;width:100%;margin:auto}.landing-story-inner{gap:22px}}
+@media(max-width:720px){.landing-header-inner{flex-wrap:wrap;gap:10px}.landing-brand-mark{width:43px;height:43px}.landing-brand-title{font-size:1.4rem}.landing-hero-inner{padding:36px 0}.landing-hero-copy h1{font-size:clamp(2.8rem,10vw,4rem)}.landing-hero-grid{grid-template-columns:minmax(0,1fr)}.landing-media-card-tall{border-radius:80px 80px 16px 16px}.landing-media-card-tall img{aspect-ratio:4/3;max-height:380px}.landing-stack{grid-template-columns:minmax(0,1fr)}.landing-media-card-short img{aspect-ratio:16/10}.landing-section,.landing-story-inner{padding:40px 0}.landing-contact-primary,.landing-contact-form{padding:22px}.landing-menu-box{padding:18px}.landing-highlights{gap:8px 12px}.landing-contact-cards{margin-top:20px}}
+@media(prefers-reduced-motion:reduce){.landing-v2 *,.landing-v2 *::before,.landing-v2 *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
