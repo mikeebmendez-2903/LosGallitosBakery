@@ -46,8 +46,8 @@ const defaultContent = {
   menuNote: "",
   menuBoxTitle: "Mas del menu",
   storyEyebrow: "Nosotros",
-  storyTitle: "Tradicion mexicana con presentacion premium",
-  storyBody: "",
+  storyTitle: "Tradición mexicana, sabor de casa",
+  storyBody: "Disfruta de nuestro pan dulce y de la calidez de una panadería que conserva los sabores tradicionales.",
   galleryEyebrow: "",
   galleryHeading: "Galeria",
   contactEyebrow: "",
@@ -88,9 +88,9 @@ const defaultContent = {
   ],
   storyPoints: [
     "Horneado fresco",
-    "Imagen cuidada",
+    "Presentación cuidada",
     "Sabor tradicional",
-    "Atencion directa"
+    "Atención directa"
   ],
   menuChips: [
     "Conchas",
@@ -299,6 +299,28 @@ function renderSimpleList(wrapper, items, className) {
     .join("");
 }
 
+function renderStoryPoints(points) {
+  if (!storyPointsWrapper) return;
+  const paths = [
+    '<path d="M12 22V3M12 7C8 7 5 4 5 2c4 0 7 2 7 5ZM12 12c4 0 7-3 7-5-4 0-7 2-7 5ZM12 17c-4 0-7-3-7-5 4 0 7 2 7 5ZM12 21c4 0 7-3 7-5-4 0-7 2-7 5Z"/>',
+    '<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/>',
+    '<path d="M20.8 8.6c0 4.6-8.8 10-8.8 10s-8.8-5.4-8.8-10a4.6 4.6 0 0 1 8.8-2 4.6 4.6 0 0 1 8.8 2Z"/>',
+    '<path d="M4 4h16v12H9l-5 4V4Z"/><path d="M8 9h8M8 12h5"/>'
+  ];
+  storyPointsWrapper.replaceChildren();
+  points.forEach((point,index)=>{
+    const card=document.createElement("div");
+    card.className="landing-story-card";
+    const mark=document.createElement("span");
+    mark.className="bakery-story-icon";
+    mark.setAttribute("aria-hidden","true");
+    mark.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'+paths[index%paths.length]+'</svg>';
+    const label=document.createElement("span");
+    label.textContent=point;
+    card.append(mark,label);
+    storyPointsWrapper.append(card);
+  });
+}
 function renderFeaturedCards(cards) {
   if (!featuredGrid) {
     return;
@@ -557,7 +579,7 @@ function renderProducts(products) {
 function applyContent(config) {
   applyTextContent(config);
   renderSimpleList(highlightsWrapper, config.highlights, "landing-highlight");
-  renderSimpleList(storyPointsWrapper, config.storyPoints, "landing-story-card");
+  renderStoryPoints(config.storyPoints);
   renderFeaturedCards(config.featuredCards);
   renderGallery(config.galleryPhotos);
   renderMenuChips(config.menuChips);
