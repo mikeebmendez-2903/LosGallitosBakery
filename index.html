@@ -8,6 +8,19 @@
     name="description"
     content="Los Gallitos Bakery en Glen Burnie, Maryland. Pan dulce mexicano, café y champurrado. Consulta nuestro menú, horarios y opciones de pedido."
   >
+  <script>
+    // Reloads return to the beginning, while normal section links still work.
+    (() => {
+      const navigation = performance.getEntriesByType("navigation")[0];
+      const isReload = navigation ? navigation.type === "reload" : performance.navigation?.type === 1;
+      if (!isReload) return;
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
+      const reset = () => window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      reset();
+      window.addEventListener("pageshow", () => requestAnimationFrame(reset), { once: true });
+    })();
+  </script>
   <link rel="canonical" href="https://losgallitosbakery.com/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Los Gallitos Bakery | Glen Burnie, MD">
